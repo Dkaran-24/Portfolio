@@ -215,6 +215,8 @@ export const portfolioData = {
   experience: [
     {
       organization: 'MentorHai',
+      logo: '/assets/companies/mentorhai.png',
+      companyUrl: 'https://www.linkedin.com/company/147080020/',
       collaboration: 'Mumbai, Maharashtra, India · Hybrid',
       duration: 'October 2026 – Present',
       role: 'Software Tester · Part-time',
@@ -233,6 +235,8 @@ export const portfolioData = {
     },
     {
       organization: 'IBM',
+      logo: '/assets/companies/ibm.png',
+      companyUrl: 'https://www.linkedin.com/company/1009/',
       collaboration:
         'IBM SkillsBuild · CSRBOX · AICTE · Remote',
       duration: 'March 2026 – April 2026',

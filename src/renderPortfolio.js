@@ -236,10 +236,36 @@ export function renderPortfolioMarkup() {
       (exp) => `
       <article class="timeline-card luxury-card relative rounded-xl p-6 lg:p-8 flex flex-col gap-4">
         <span class="absolute -left-[41px] top-8 w-4 h-4 rounded-full bg-primary border-4 border-surface" aria-hidden="true"></span>
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-primary/15 pb-3">
-          <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-primary">${exp.organization}</span>
-          <span class="text-[13px] text-on-surface-muted tabular-nums">${exp.duration}</span>
-        </div>
+        
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-primary/15 pb-4">
+  <div class="flex items-center gap-4 min-w-0">
+    ${exp.logo ? `
+      <a href="${exp.companyUrl}"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="w-14 h-14 sm:w-[72px] sm:h-[72px] shrink-0 rounded-xl bg-white p-2 flex items-center justify-center hover:scale-105 transition-transform duration-300">
+        <img
+          src="${exp.logo}"
+          alt="${exp.organization} logo"
+          class="w-full h-full object-contain"
+          loading="lazy"
+        />
+      </a>
+    ` : ''}
+    <div class="flex flex-col gap-1 min-w-0">
+      <span class="text-[15px] font-semibold tracking-[0.12em] uppercase text-primary">
+        ${exp.organization}
+      </span>
+      <span class="text-[12px] text-on-surface-muted">
+        ${exp.collaboration || ''}
+      </span>
+    </div>
+  </div>
+  <span class="text-[13px] text-on-surface-muted tabular-nums">
+    ${exp.duration}
+  </span>
+</div>
+
         <h3 class="font-headline text-[28px] leading-[34px] font-medium text-warm-ivory">${exp.role}</h3>
         <p class="text-[15px] leading-[24px] text-on-surface-muted">${exp.description}</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-3 border-t border-primary/15">

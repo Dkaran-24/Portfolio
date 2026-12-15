@@ -214,22 +214,42 @@ export const portfolioData = {
 
   experience: [
     {
-      organization: 'CSRBOX',
-      collaboration: 'In collaboration with AICTE · IBM SkillsBuild Internship',
-      duration: 'March 2026 – April 2026',
-      role: 'AI Strategy & Business Intelligence Intern · Online',
+      organization: 'MentorHai',
+      collaboration: 'Mumbai, Maharashtra, India · Hybrid',
+      duration: 'October 2026 – Present',
+      role: 'Software Tester · Part-time',
       description:
-        'Six-week internship completed with CSRBOX in collaboration with AICTE, covering AI strategy, business intelligence, data analytics, strategic decision-making, and real-world case studies.',
+        'Performing manual software testing across multiple website modules, identifying functional, UI/UX and backend-related issues, preparing detailed bug reports, evaluating application usability, and providing actionable feedback to improve overall software quality and user experience.',
       highlights: [
-        'AI Strategy',
+        'Manual Testing',
+        'Software Testing',
+        'Quality Assurance',
+        'Bug Identification',
+        'Bug Reporting',
+        'Functional Testing',
+        'UI/UX Testing',
+        'Analytical Thinking',
+      ],
+    },
+    {
+      organization: 'IBM',
+      collaboration:
+        'IBM SkillsBuild · CSRBOX · AICTE · Remote',
+      duration: 'March 2026 – April 2026',
+      role: 'Business Intelligence Specialist · Internship',
+      description:
+        'Completed a six-week internship focused on Artificial Intelligence, Business Intelligence and Data Analytics. Gained practical exposure to industry-oriented case studies, analytical methodologies, AI-driven business solutions, data interpretation and strategic decision-making.',
+      highlights: [
         'Business Intelligence',
         'Data Analytics',
-        'Strategic Decision-Making',
+        'Artificial Intelligence',
+        'Analytical Thinking',
         'Problem-Solving',
-        'Communication & Teamwork',
+        'Strategic Decision-Making',
       ],
     },
   ],
+
 
   education: [
     {

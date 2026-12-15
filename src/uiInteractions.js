@@ -301,17 +301,34 @@ export function initUiInteractions({ prefersReducedMotion }) {
     }
   }
 
-  form?.addEventListener('submit', (e) => {
+  
+  const formStatus = document.createElement('p');
+  formStatus.id = 'contact-form-status';
+  formStatus.className = 'text-[13px]';
+  formStatus.setAttribute('role', 'status');
+  formStatus.setAttribute('aria-live', 'polite');
+  form?.appendChild(formStatus);
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('contact-name')?.value.trim() || '';
-    const email = document.getElementById('contact-email')?.value.trim() || '';
-    const subject = document.getElementById('contact-subject')?.value.trim() || '';
-    const message = document.getElementById('contact-message')?.value.trim() || '';
+
+    const button = form.querySelector('button[type="submit"]');
+    const buttonText = button.querySelector('span');
+
+    if (button.disabled) return;
+
+    fallbackBox?.classList.add('hidden');
+    formStatus.textContent = '';
+
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const subject = document.getElementById('contact-subject').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
 
     let valid = true;
 
     if (name.length < 2) {
-      setFieldError('contact-name', 'error-name', 'Please enter your name (at least 2 characters).');
+      setFieldError('contact-name', 'error-name', 'Please enter your name.');
       valid = false;
     } else {
       setFieldError('contact-name', 'error-name', '');
@@ -332,27 +349,64 @@ export function initUiInteractions({ prefersReducedMotion }) {
     }
 
     if (message.length < 10) {
-      setFieldError('contact-message', 'error-message', 'Please write a message (at least 10 characters).');
+      setFieldError('contact-message', 'error-message', 'Please write at least 10 characters.');
       valid = false;
     } else {
       setFieldError('contact-message', 'error-message', '');
     }
 
-    if (!valid) {
-      fallbackBox?.classList.add('hidden');
-      return;
-    }
+    if (!valid) return;
 
-    const body = `From: ${name} (${email})\n\n${message}`;
-    const mailtoUrl = `mailto:${portfolioData.profile.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    button.disabled = true;
+    buttonText.textContent = 'Sending...';
+    formStatus.style.color = '#C8B49A';
+    formStatus.textContent = 'Sending your message...';
 
-    if (mailtoLink) {
-      mailtoLink.setAttribute('href', mailtoUrl);
+    try {
+      const formData = new FormData(form);
+
+      formData.set('name', name);
+      formData.set('email', email);
+      formData.set('subject', subject);
+      formData.set('message', message);
+      formData.set('from_name', 'Karan Devalla Portfolio');
+
+      const response = await fetch(
+        'https://api.web3forms.com/submit',
+        {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json'
+          },
+          body: formData
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        formStatus.style.color = '#4CAF50';
+        formStatus.textContent =
+          'Your message has been sent successfully. Thank you for reaching out!';
+
+        form.reset();
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+
+    } catch (error) {
+      console.error('Contact form error:', error);
+
+      formStatus.style.color = '#F44336';
+      formStatus.textContent =
+        'Unable to send your message. Please try again.';
+
+    } finally {
+      button.disabled = false;
+      buttonText.textContent = 'Send Message';
     }
-    fallbackBox?.classList.remove('hidden');
   });
+
 
   copyBtn?.addEventListener('click', async () => {
     try {

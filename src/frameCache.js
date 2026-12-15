@@ -16,10 +16,10 @@ export class FrameCache {
     this.supportsBitmap = typeof window.createImageBitmap === 'function';
 
     // Each 1280x720 decoded RGBA bitmap is ~3.68 MB; keep all decoded on desktop and 60 around focus on mobile.
-    this.maxDecoded = this.isLowMemory ? Math.min(this.total, 60) : this.total;
+    this.maxDecoded = Math.min(this.total, this.isLowMemory ? 6 : 10);
     this.decodeRadius = Math.floor((this.maxDecoded - 1) / 2);
-    this.maxBlobs = this.total;
-    this.concurrency = this.isLowMemory ? 4 : 8;
+    this.maxBlobs = Math.min(this.total, 40);
+    this.concurrency = this.isLowMemory ? 2 : 3;
 
     this.blobs = new Map();
     this.decoded = new Map();

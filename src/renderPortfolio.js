@@ -769,6 +769,11 @@ export function renderPortfolioMarkup() {
 
         <div class="lg:col-span-7 luxury-card rounded-xl p-6 lg:p-8">
           <form id="contact-form" novalidate class="flex flex-col gap-5">
+          <input type="hidden" name="access_key"
+          value="e60c81e5-3881-4f63-a477-72df657d5e84">
+
+          <input type="checkbox" name="botcheck"
+          style="display: none;">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <label class="flex flex-col gap-2">
                 <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-on-surface-muted">Name</span>

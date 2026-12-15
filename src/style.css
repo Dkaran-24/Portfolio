@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-espresso: #191613;
+  --color-dark-walnut: #38271E;
+  --color-rich-mocha: #795035;
+  --color-champagne-gold: #C78D49;
+  --color-warm-ivory: #EAD9C2;
+
+  --color-surface: #191613;
+  --color-surface-low: #231B16;
+  --color-surface-container: #38271E;
+  --color-surface-high: #493429;
+  --color-on-surface: #EAD9C2;
+  --color-on-surface-muted: #B9A899;
+  --color-primary: #C78D49;
+  --color-on-primary: #191613;
+  --color-secondary: #795035;
+  --color-outline: #795035;
+  --color-outline-subtle: #493429;
+  --color-success: #8FB996;
+  --color-error: #FFB4AB;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    width: 100%;
+    background-color: #191613;
+    color: #EAD9C2;
+    font-family: var(--font-body);
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    width: 100%;
+    min-height: 100dvh;
+    background-color: #191613;
+    color: #EAD9C2;
+    overflow-x: clip;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background-color: #C78D49;
+    color: #191613;
+  }
+}
+
+/* Layer 1: Continuous Fixed Cinematic Background Video */
+.ambient-video-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #191613;
+}
+
+.ambient-video-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 22%, rgba(199, 141, 73, 0.10), transparent 55%),
+    linear-gradient(180deg, rgba(25, 22, 19, 0.62) 0%, rgba(56, 39, 30, 0.28) 50%, rgba(25, 22, 19, 0.72) 100%);
+}
+
+/* Fullscreen intro canvas stage — preserves original #140c06 match and clears fixed 80px header */
+.sequence-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  padding-top: 5rem;
+  background-color: #140c06;
+  overflow: hidden;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #140c06;
+  overflow: hidden;
+}
+
+#hero-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #140c06;
+  transform: translateZ(0);
+}
+
+.intro-transition-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(25, 22, 19, 0) 55%, rgba(25, 22, 19, 0.92) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Permanently Fixed Top Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 60;
+  background-color: rgba(25, 22, 19, 0.72);
+  border-bottom: 1px solid rgba(199, 141, 73, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(25, 22, 19, 0.92);
+  border-bottom-color: rgba(199, 141, 73, 0.38);
+}
+
+.nav-link-underline {
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease;
+}
+
+.nav-link[data-active="true"] {
+  color: #C78D49;
+}
+
+.nav-link[data-active="true"] .nav-link-underline {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Layer 2: Framed Editorial Section Surfaces */
+.section-frame {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(199, 141, 73, 0.24);
+}
+
+.section-frame--espresso {
+  background-color: rgba(25, 22, 19, 0.76);
+}
+
+.section-frame--walnut {
+  background-color: rgba(35, 27, 22, 0.78);
+}
+
+.chapter-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(199, 141, 73, 0.45) 50%, transparent 100%);
+}
+
+.reveal-mask {
+  will-change: transform, opacity, clip-path;
+}
+
+.luxury-card {
+  background-color: rgba(56, 39, 30, 0.84);
+  border: 1px solid rgba(199, 141, 73, 0.24);
+  transition: border-color 0.35s cubic-bezier(0.2, 0, 0, 1),
+              transform 0.35s cubic-bezier(0.2, 0, 0, 1),
+              background-color 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.luxury-card:hover {
+  border-color: rgba(199, 141, 73, 0.78);
+  background-color: rgba(56, 39, 30, 0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .luxury-card,
+  .nav-link-underline {
+    transition: none !important;
+  }
+}
